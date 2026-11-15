@@ -3,9 +3,16 @@ import { ProductCard, TrustStrip } from "@entas/ui";
 import { AddToCartControl } from "../components/AddToCartControl";
 import { BulkQuoteCampaign } from "../components/BulkQuoteCampaign";
 import { HomeHeroSlider } from "../components/HomeHeroSlider";
-import { getCatalogNavigation, getCatalogOverview, getFeaturedPublicProducts } from "../lib/catalog-repository";
+import { getCatalogNavigation, getCatalogOverview, getFeaturedPublicProducts, getPricedPublicProducts } from "../lib/catalog-repository";
 import { getCurrentCustomer } from "../lib/customer-auth";
 import { sectors } from "../data/catalog";
+
+const levnyBrand = "Levny Home";
+const levnyCatalogUrl = `/catalog?brand=${encodeURIComponent(levnyBrand)}`;
+const levnyCollections = [
+  { series: "LINE", sku: "LH-LINE-E80-SET", sizes: "55 · 65 · 80 cm" },
+  { series: "LUMA", sku: "LH-LUMA-80-SET", sizes: "55 · 65 · 80 · 100 cm" }
+];
 
 const trustItems = [
   { title: "Herkese aynı fiyat", body: "Onaylı hesaplarda ortak marka fiyatları uygulanır." },
@@ -18,12 +25,17 @@ export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const customer = await getCurrentCustomer();
-  const [featuredProducts, overview, categoryCards] = await Promise.all([
+  const [featuredProducts, overview, categoryCards, levnyProducts] = await Promise.all([
     getFeaturedPublicProducts(8, customer),
     getCatalogOverview(),
-    getCatalogNavigation()
+    getCatalogNavigation(),
+    getPricedPublicProducts({ brand: levnyBrand, limit: 20 }, customer)
   ]);
   const quickCards = categoryCards.slice(0, 12);
+  const levnyCovers = levnyCollections.flatMap((collection) => {
+    const cover = levnyProducts.items.find((product) => product.sku === collection.sku);
+    return cover ? [{ ...collection, cover }] : [];
+  });
 
   return (
     <main>
@@ -65,6 +77,30 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {levnyCovers.length > 0 ? (
+        <section className="shell levnyHomeSection" aria-labelledby="levny-home-title">
+          <div className="sectionHeader">
+            <h2 id="levny-home-title">Levny Home Banyo Dolapları</h2>
+            <a className="textLink" href={levnyCatalogUrl}>
+              Tüm Modeller
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+          <div className="levnyCollectionGrid">
+            {levnyCovers.map(({ series, sizes, cover }) => (
+              <a key={series} className="levnyCollectionCard" href={`${levnyCatalogUrl}&q=${series}`}>
+                <img src={cover.image} alt="" width={1122} height={1402} loading="lazy" decoding="async" />
+                <span className="levnyCollectionText">
+                  <strong>{series}</strong>
+                  <span>{sizes}</span>
+                  <span className="textLink">Seriyi İncele <ArrowRight size={16} aria-hidden="true" /></span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="shell campaignBand">
         <div>
@@ -113,6 +149,7 @@ export default async function HomePage() {
               discountRate={product.discountRate}
               priceLabel={product.priceLabel}
               priceUnavailableMessage={product.priceUnavailableMessage}
+              quoteOnly={product.quoteOnly}
               cartAction={
                 <AddToCartControl
                   slug={product.slug}

@@ -123,6 +123,26 @@ describe("@entas/catalog", () => {
     expect(adminProduct.stockQuantity).toBe(11);
   });
 
+  it("projects quote-only products and deduplicates the alternate images", () => {
+    const imageUrl = "/uploads/catalog-imports/levny/luma.webp";
+    const alternate = "/uploads/catalog-imports/levny/luma-alt.webp";
+    const store = mergeImportedProducts(createEmptyCatalogStore(), [{
+      ...imported,
+      quoteOnly: true,
+      imageUrl,
+      galleryImages: [imageUrl, alternate, alternate]
+    }]);
+    const product = store.products[0]!;
+
+    expect(product.priceApprovalStatus).toBe("NO_PRICE");
+    expect(toPublicProduct(product)).toMatchObject({
+      quoteOnly: true,
+      priceDisplayMode: "CONTACT_REP",
+      image: `${imageUrl}?iv=square-v1`,
+      galleryImages: [`${alternate}?iv=square-v1`]
+    });
+  });
+
   it("finds products despite a Turkish typing error", () => {
     const faucet: ImportedSupplierProduct = {
       ...imported,

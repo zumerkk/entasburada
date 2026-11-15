@@ -1,5 +1,6 @@
 import { FileText, Upload } from "lucide-react";
 import { QuoteLines } from "../../components/QuoteLines";
+import { getPublicProductBySlug } from "../../lib/catalog-repository";
 import { getCurrentCustomer } from "../../lib/customer-auth";
 import { submitQuoteAction } from "./actions";
 
@@ -17,14 +18,18 @@ export default async function QuotePage({ searchParams }: { searchParams: Promis
   const initialProductSlug = getParam(params, "productSlug");
   const initialName = getParam(params, "name");
   const initialUnit = getParam(params, "unit") || "Adet";
+  const selectedProduct = initialProductSlug ? await getPublicProductBySlug(initialProductSlug) : null;
+  const levnyProduct = selectedProduct?.brand === "Levny Home" ? selectedProduct : null;
 
   return (
     <main>
       <section className="shell pageIntro">
         <div>
           <span className="eyebrow dark">Teklif talebi</span>
-          <h1>Toplu alım ve proje teklifinizi iletin</h1>
-          <p>Ürünleri SKU, barkod veya ürün adıyla ekleyin; hedef fiyat, adet ve teslimat beklentinizi paylaşın.</p>
+          <h1>{levnyProduct ? "Levny Home için teklif alın" : "Toplu alım ve proje teklifinizi iletin"}</h1>
+          <p>{levnyProduct
+            ? "Seçtiğiniz model aşağıda hazır. Duvar genişliği, renk ve LED tercihinizi not alanına yazabilirsiniz."
+            : "Ürünleri SKU, barkod veya ürün adıyla ekleyin; hedef fiyat, adet ve teslimat beklentinizi paylaşın."}</p>
         </div>
       </section>
 
@@ -61,7 +66,7 @@ export default async function QuotePage({ searchParams }: { searchParams: Promis
 
           <fieldset>
             <legend>Ürün satırları</legend>
-            <QuoteLines units={[...units]} initialProductSlug={initialProductSlug || undefined} initialSku={initialSku || undefined} initialName={initialName || undefined} initialUnit={initialUnit || undefined} />
+            <QuoteLines units={[...units]} initialProductSlug={initialProductSlug || undefined} initialSku={levnyProduct?.sku || initialSku || undefined} initialName={levnyProduct?.name || initialName || undefined} initialUnit={levnyProduct?.unitType || initialUnit} />
           </fieldset>
 
           <fieldset>
@@ -85,7 +90,7 @@ export default async function QuotePage({ searchParams }: { searchParams: Promis
             </label>
             <label className="spanTwo">
               Not
-              <textarea name="notes" />
+              <textarea name="notes" placeholder={levnyProduct ? "Duvar genişliği, renk, LED, nakliye ve montaj tercihi" : undefined} />
             </label>
             <label className="checkboxLabel spanTwo">
               <input type="checkbox" name="allowPartialShipment" />

@@ -727,6 +727,54 @@ button {
   font-size: 13px;
 }
 
+.levnyHomeSection {
+  padding: 0 0 54px;
+}
+
+.levnyCollectionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.levnyCollectionCard {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  overflow: hidden;
+  color: inherit;
+  background: #f7f4ef;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.levnyCollectionCard > img {
+  width: 100%;
+  height: auto;
+}
+
+.levnyCollectionText {
+  display: grid;
+  gap: 8px;
+  padding: clamp(12px, 3vw, 36px);
+}
+
+.levnyCollectionText > strong {
+  font-size: clamp(24px, 4vw, 42px);
+  line-height: 1.1;
+}
+
+.levnyCollectionText > .textLink {
+  margin-top: 8px;
+}
+
+@media (max-width: 660px) {
+  .levnyCollectionGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .campaignBand {
   display: flex;
   align-items: center;
@@ -1182,6 +1230,18 @@ button {
   color: var(--orange-600);
   border-color: #fdba74;
   background: #fff7ed;
+}
+
+.productActionLink.isQuoteAction {
+  color: var(--white);
+  background: var(--green-900);
+  border-color: var(--green-900);
+}
+
+.productActionLink.isQuoteAction:hover {
+  color: var(--white);
+  background: var(--green-800);
+  border-color: var(--green-800);
 }
 
 .productCartAction {
@@ -1668,6 +1728,11 @@ button {
   object-fit: contain;
   object-position: center;
   border-radius: 6px;
+}
+
+.thumbnailRow button[aria-pressed="true"] {
+  border-color: var(--green-900);
+  box-shadow: inset 0 0 0 1px var(--green-900);
 }
 
 .productInfoPanel {
@@ -2354,6 +2419,10 @@ button {
   grid-template-columns: minmax(0, 1fr) 280px;
   gap: 24px;
   padding: 24px;
+}
+
+.tabPanel.fullWidth {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .specTable {

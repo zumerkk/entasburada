@@ -1,0 +1,627 @@
+[
+  {
+    "sourceKey": "levny-home",
+    "sourceName": "Entaşburada Üretimi",
+    "externalId": "LH-LINE-E55-SET",
+    "sku": "LH-LINE-E55-SET",
+    "manufacturerCode": "E55",
+    "productName": "LINE E55 55 cm Aynalı Banyo Dolabı Takımı",
+    "brandName": "Levny Home",
+    "categoryPath": [
+      "Banyo & Vitrifiye",
+      "Banyo Mobilyaları"
+    ],
+    "categoryName": "Banyo Mobilyaları",
+    "unitType": "Takım",
+    "taxRate": "20",
+    "currency": "TRY",
+    "listPrice": "0",
+    "stockQuantity": 0,
+    "stockStatus": "out_of_stock",
+    "stockQuantityKnown": false,
+    "quoteOnly": true,
+    "priceVisibleToPublic": false,
+    "description": "Levny Home LINE E55, 55 cm genişliğinde iki kapaklı alt dolabı ve iki ayarlı raflı, iki açılır aynalı kapaklı üst dolabı uyumlu seramik lavaboyla bir araya getirir. Beyaz gövde siyah kulplarla tamamlanır. Beyaz ve meşe görünümlü DUO dekor ile LED aydınlatma ayrıca tekliflenebilir. Lavabo modeli ve saha ölçüleri teklif aşamasında doğrulanır. Batarya, sifon, nakliye ve montaj kapsamı teklifte ayrıca belirtilir. Görseller katalog canlandırmasıdır. Görseldeki dekorlar takım kapsamı dışındadır.",
+    "technicalSpecs": [
+      {
+        "label": "Seri",
+        "value": "Levny Home LINE"
+      },
+      {
+        "label": "Genişlik",
+        "value": "55 cm"
+      },
+      {
+        "label": "Alt dolap (G × Y × D)",
+        "value": "55 × 58 × 44 cm"
+      },
+      {
+        "label": "Aynalı üst dolap (G × Y × D)",
+        "value": "55 × 65 × 17,7 cm"
+      },
+      {
+        "label": "Üst kasa derinliği",
+        "value": "15 cm. Ayna dahil ve kulp hariç nominal derinlik 17,7 cm."
+      },
+      {
+        "label": "Malzeme",
+        "value": "18 mm melamin kaplı P3 yonga levha. ABS kenar bandı"
+      },
+      {
+        "label": "Alt dolap düzeni",
+        "value": "İki açılır kapak ve tesisat boşluğu"
+      },
+      {
+        "label": "Üst dolap düzeni",
+        "value": "İki açılır aynalı kapak ve iki yüksekliği ayarlanabilir raf"
+      },
+      {
+        "label": "Ayna",
+        "value": "4 mm"
+      },
+      {
+        "label": "Standart görünüm",
+        "value": "Beyaz. Siyah kulplar"
+      },
+      {
+        "label": "Opsiyonlar",
+        "value": "Beyaz + meşe görünümlü DUO dekor ve LED aydınlatma"
+      },
+      {
+        "label": "Takım içeriği",
+        "value": "Alt dolap, aynalı üst dolap ve ölçüye uygun seçilen seramik lavabo"
+      },
+      {
+        "label": "Teklifte netleşenler",
+        "value": "Lavabo modeli, yüzey ve donanım. Batarya, sifon, nakliye ve montaj kapsamı"
+      }
+    ],
+    "imageUrl": "/uploads/levny-home-v1/line-e55.webp",
+    "galleryImages": [
+      "/uploads/levny-home-v1/line-e55-olcu.webp"
+    ]
+  },
+  {
+    "sourceKey": "levny-home",
+    "sourceName": "Entaşburada Üretimi",
+    "externalId": "LH-LINE-E65-SET",
+    "sku": "LH-LINE-E65-SET",
+    "manufacturerCode": "E65",
+    "productName": "LINE E65 65 cm Aynalı Banyo Dolabı Takımı",
+    "brandName": "Levny Home",
+    "categoryPath": [
+      "Banyo & Vitrifiye",
+      "Banyo Mobilyaları"
+    ],
+    "categoryName": "Banyo Mobilyaları",
+    "unitType": "Takım",
+    "taxRate": "20",
+    "currency": "TRY",
+    "listPrice": "0",
+    "stockQuantity": 0,
+    "stockStatus": "out_of_stock",
+    "stockQuantityKnown": false,
+    "quoteOnly": true,
+    "priceVisibleToPublic": false,
+    "description": "Levny Home LINE E65, 65 cm genişliğinde iki kapaklı alt dolabı ve iki ayarlı raflı, iki açılır aynalı kapaklı üst dolabı uyumlu seramik lavaboyla bir araya getirir. Beyaz gövde siyah kulplarla tamamlanır. Beyaz ve meşe görünümlü DUO dekor ile LED aydınlatma ayrıca tekliflenebilir. Lavabo modeli ve saha ölçüleri teklif aşamasında doğrulanır. Batarya, sifon, nakliye ve montaj kapsamı teklifte ayrıca belirtilir. Görseller katalog canlandırmasıdır. Görseldeki dekorlar takım kapsamı dışındadır.",
+    "technicalSpecs": [
+      {
+        "label": "Seri",
+        "value": "Levny Home LINE"
+      },
+      {
+        "label": "Genişlik",
+        "value": "65 cm"
+      },
+      {
+        "label": "Alt dolap (G × Y × D)",
+        "value": "65 × 58 × 44 cm"
+      },
+      {
+        "label": "Aynalı üst dolap (G × Y × D)",
+        "value": "65 × 65 × 17,7 cm"
+      },
+      {
+        "label": "Üst kasa derinliği",
+        "value": "15 cm. Ayna dahil ve kulp hariç nominal derinlik 17,7 cm."
+      },
+      {
+        "label": "Malzeme",
+        "value": "18 mm melamin kaplı P3 yonga levha. ABS kenar bandı"
+      },
+      {
+        "label": "Alt dolap düzeni",
+        "value": "İki açılır kapak ve tesisat boşluğu"
+      },
+      {
+        "label": "Üst dolap düzeni",
+        "value": "İki açılır aynalı kapak ve iki yüksekliği ayarlanabilir raf"
+      },
+      {
+        "label": "Ayna",
+        "value": "4 mm"
+      },
+      {
+        "label": "Standart görünüm",
+        "value": "Beyaz. Siyah kulplar"
+      },
+      {
+        "label": "Opsiyonlar",
+        "value": "Beyaz + meşe görünümlü DUO dekor ve LED aydınlatma"
+      },
+      {
+        "label": "Takım içeriği",
+        "value": "Alt dolap, aynalı üst dolap ve ölçüye uygun seçilen seramik lavabo"
+      },
+      {
+        "label": "Teklifte netleşenler",
+        "value": "Lavabo modeli, yüzey ve donanım. Batarya, sifon, nakliye ve montaj kapsamı"
+      }
+    ],
+    "imageUrl": "/uploads/levny-home-v1/line-e65.webp",
+    "galleryImages": [
+      "/uploads/levny-home-v1/line-e65-olcu.webp"
+    ]
+  },
+  {
+    "sourceKey": "levny-home",
+    "sourceName": "Entaşburada Üretimi",
+    "externalId": "LH-LINE-E80-SET",
+    "sku": "LH-LINE-E80-SET",
+    "manufacturerCode": "E80",
+    "productName": "LINE E80 80 cm Aynalı Banyo Dolabı Takımı",
+    "brandName": "Levny Home",
+    "categoryPath": [
+      "Banyo & Vitrifiye",
+      "Banyo Mobilyaları"
+    ],
+    "categoryName": "Banyo Mobilyaları",
+    "unitType": "Takım",
+    "taxRate": "20",
+    "currency": "TRY",
+    "listPrice": "0",
+    "stockQuantity": 0,
+    "stockStatus": "out_of_stock",
+    "stockQuantityKnown": false,
+    "quoteOnly": true,
+    "priceVisibleToPublic": false,
+    "description": "Levny Home LINE E80, 80 cm genişliğinde iki kapaklı alt dolabı ve iki ayarlı raflı, iki açılır aynalı kapaklı üst dolabı uyumlu seramik lavaboyla bir araya getirir. Beyaz gövde siyah kulplarla tamamlanır. Beyaz ve meşe görünümlü DUO dekor ile LED aydınlatma ayrıca tekliflenebilir. Lavabo modeli ve saha ölçüleri teklif aşamasında doğrulanır. Batarya, sifon, nakliye ve montaj kapsamı teklifte ayrıca belirtilir. Görseller katalog canlandırmasıdır. Görseldeki dekorlar takım kapsamı dışındadır.",
+    "technicalSpecs": [
+      {
+        "label": "Seri",
+        "value": "Levny Home LINE"
+      },
+      {
+        "label": "Genişlik",
+        "value": "80 cm"
+      },
+      {
+        "label": "Alt dolap (G × Y × D)",
+        "value": "80 × 58 × 44 cm"
+      },
+      {
+        "label": "Aynalı üst dolap (G × Y × D)",
+        "value": "80 × 65 × 17,7 cm"
+      },
+      {
+        "label": "Üst kasa derinliği",
+        "value": "15 cm. Ayna dahil ve kulp hariç nominal derinlik 17,7 cm."
+      },
+      {
+        "label": "Malzeme",
+        "value": "18 mm melamin kaplı P3 yonga levha. ABS kenar bandı"
+      },
+      {
+        "label": "Alt dolap düzeni",
+        "value": "İki açılır kapak ve tesisat boşluğu"
+      },
+      {
+        "label": "Üst dolap düzeni",
+        "value": "İki açılır aynalı kapak ve iki yüksekliği ayarlanabilir raf"
+      },
+      {
+        "label": "Ayna",
+        "value": "4 mm"
+      },
+      {
+        "label": "Standart görünüm",
+        "value": "Beyaz. Siyah kulplar"
+      },
+      {
+        "label": "Opsiyonlar",
+        "value": "Beyaz + meşe görünümlü DUO dekor ve LED aydınlatma"
+      },
+      {
+        "label": "Takım içeriği",
+        "value": "Alt dolap, aynalı üst dolap ve ölçüye uygun seçilen seramik lavabo"
+      },
+      {
+        "label": "Teklifte netleşenler",
+        "value": "Lavabo modeli, yüzey ve donanım. Batarya, sifon, nakliye ve montaj kapsamı"
+      }
+    ],
+    "imageUrl": "/uploads/levny-home-v1/line-e80.webp",
+    "galleryImages": [
+      "/uploads/levny-home-v1/line-e80-olcu.webp"
+    ]
+  },
+  {
+    "sourceKey": "levny-home",
+    "sourceName": "Entaşburada Üretimi",
+    "externalId": "LH-LUMA-55-SET",
+    "sku": "LH-LUMA-55-SET",
+    "manufacturerCode": "LUMA 55",
+    "productName": "LUMA 55 cm Aynalı MDF Banyo Dolabı Takımı",
+    "brandName": "Levny Home",
+    "categoryPath": [
+      "Banyo & Vitrifiye",
+      "Banyo Mobilyaları"
+    ],
+    "categoryName": "Banyo Mobilyaları",
+    "unitType": "Takım",
+    "taxRate": "20",
+    "currency": "TRY",
+    "listPrice": "0",
+    "stockQuantity": 0,
+    "stockStatus": "out_of_stock",
+    "stockQuantityKnown": false,
+    "quoteOnly": true,
+    "priceVisibleToPublic": false,
+    "description": "Levny Home LUMA, 55 cm genişliğinde iki çekmeceli MDF alt dolabı, iki ayarlı raflı aynalı üst dolabı ve uyumlu seramik lavaboyu tek takımda sunar. Alt ve üst dolaptaki yivli dikey detay aynı eksende devam eder. Beyaz seçenekte kulplar bronz tonunda, Beyaz-Antrasit seçenekte yivli detaylar ve kulplar antrasittir. Lavabo modeli ve saha ölçüleri teklif aşamasında doğrulanır. Batarya, sifon, nakliye ve montaj kapsamı teklifte ayrıca belirtilir. Görseller katalog canlandırmasıdır. Görseldeki dekorlar takım kapsamı dışındadır.",
+    "technicalSpecs": [
+      {
+        "label": "Seri",
+        "value": "Levny Home LUMA"
+      },
+      {
+        "label": "Genişlik",
+        "value": "55 cm"
+      },
+      {
+        "label": "Alt dolap (G × Y × D)",
+        "value": "55 × 56 × 45 cm"
+      },
+      {
+        "label": "Aynalı üst dolap (G × Y × D)",
+        "value": "55 × 70 × 20,7 cm"
+      },
+      {
+        "label": "Üst kasa derinliği",
+        "value": "18 cm. Ayna dahil ve kulp hariç nominal derinlik 20,7 cm."
+      },
+      {
+        "label": "Malzeme",
+        "value": "18 mm neme dayanımlı MR MDF"
+      },
+      {
+        "label": "Alt dolap düzeni",
+        "value": "İki çekmece. Üst çekmece lavabo ve sifonla uyumlu olarak yapılandırılır"
+      },
+      {
+        "label": "Üst dolap düzeni",
+        "value": "İki açılır aynalı kapak ve iki yüksekliği ayarlanabilir raf"
+      },
+      {
+        "label": "Ayna",
+        "value": "4 mm"
+      },
+      {
+        "label": "Cephe detayı",
+        "value": "Alt ve üstte aynı eksende 7 cm yivli dikey bölüm"
+      },
+      {
+        "label": "Beyaz (B)",
+        "value": "Beyaz gövde ve yivli detaylar. Bronz tonlu kulplar"
+      },
+      {
+        "label": "Beyaz-Antrasit (BA)",
+        "value": "Beyaz gövde. Antrasit yivli detaylar ve antrasit kulplar"
+      },
+      {
+        "label": "LED aydınlatma",
+        "value": "Üstte tek kenar ve altta aydınlatma ayrı ayrı opsiyonel"
+      },
+      {
+        "label": "Görseldeki renk",
+        "value": "Kapak görseli sıcak kırık beyaz tasarım canlandırmasıdır. Gösterilen LED opsiyoneldir. Beyaz ve Beyaz-Antrasit renk örnekleri LUMA 80 galerisinde yer alır."
+      },
+      {
+        "label": "Takım içeriği",
+        "value": "Alt dolap, aynalı üst dolap ve ölçüye uygun seçilen seramik lavabo"
+      },
+      {
+        "label": "Teklifte netleşenler",
+        "value": "Lavabo modeli, yüzey ve donanım. Batarya, sifon, nakliye ve montaj kapsamı"
+      }
+    ],
+    "imageUrl": "/uploads/levny-home-v1/luma-55.webp",
+    "galleryImages": [
+      "/uploads/levny-home-v1/luma-55-ust-olcu.webp"
+    ]
+  },
+  {
+    "sourceKey": "levny-home",
+    "sourceName": "Entaşburada Üretimi",
+    "externalId": "LH-LUMA-65-SET",
+    "sku": "LH-LUMA-65-SET",
+    "manufacturerCode": "LUMA 65",
+    "productName": "LUMA 65 cm Aynalı MDF Banyo Dolabı Takımı",
+    "brandName": "Levny Home",
+    "categoryPath": [
+      "Banyo & Vitrifiye",
+      "Banyo Mobilyaları"
+    ],
+    "categoryName": "Banyo Mobilyaları",
+    "unitType": "Takım",
+    "taxRate": "20",
+    "currency": "TRY",
+    "listPrice": "0",
+    "stockQuantity": 0,
+    "stockStatus": "out_of_stock",
+    "stockQuantityKnown": false,
+    "quoteOnly": true,
+    "priceVisibleToPublic": false,
+    "description": "Levny Home LUMA, 65 cm genişliğinde iki çekmeceli MDF alt dolabı, iki ayarlı raflı aynalı üst dolabı ve uyumlu seramik lavaboyu tek takımda sunar. Alt ve üst dolaptaki yivli dikey detay aynı eksende devam eder. Beyaz seçenekte kulplar bronz tonunda, Beyaz-Antrasit seçenekte yivli detaylar ve kulplar antrasittir. Lavabo modeli ve saha ölçüleri teklif aşamasında doğrulanır. Batarya, sifon, nakliye ve montaj kapsamı teklifte ayrıca belirtilir. Görseller katalog canlandırmasıdır. Görseldeki dekorlar takım kapsamı dışındadır.",
+    "technicalSpecs": [
+      {
+        "label": "Seri",
+        "value": "Levny Home LUMA"
+      },
+      {
+        "label": "Genişlik",
+        "value": "65 cm"
+      },
+      {
+        "label": "Alt dolap (G × Y × D)",
+        "value": "65 × 56 × 45 cm"
+      },
+      {
+        "label": "Aynalı üst dolap (G × Y × D)",
+        "value": "65 × 70 × 20,7 cm"
+      },
+      {
+        "label": "Üst kasa derinliği",
+        "value": "18 cm. Ayna dahil ve kulp hariç nominal derinlik 20,7 cm."
+      },
+      {
+        "label": "Malzeme",
+        "value": "18 mm neme dayanımlı MR MDF"
+      },
+      {
+        "label": "Alt dolap düzeni",
+        "value": "İki çekmece. Üst çekmece lavabo ve sifonla uyumlu olarak yapılandırılır"
+      },
+      {
+        "label": "Üst dolap düzeni",
+        "value": "İki açılır aynalı kapak ve iki yüksekliği ayarlanabilir raf"
+      },
+      {
+        "label": "Ayna",
+        "value": "4 mm"
+      },
+      {
+        "label": "Cephe detayı",
+        "value": "Alt ve üstte aynı eksende 7 cm yivli dikey bölüm"
+      },
+      {
+        "label": "Beyaz (B)",
+        "value": "Beyaz gövde ve yivli detaylar. Bronz tonlu kulplar"
+      },
+      {
+        "label": "Beyaz-Antrasit (BA)",
+        "value": "Beyaz gövde. Antrasit yivli detaylar ve antrasit kulplar"
+      },
+      {
+        "label": "LED aydınlatma",
+        "value": "Üstte tek kenar ve altta aydınlatma ayrı ayrı opsiyonel"
+      },
+      {
+        "label": "Görseldeki renk",
+        "value": "Kapak görseli zeytin yeşili tasarım canlandırmasıdır. Gösterilen LED opsiyoneldir. Beyaz ve Beyaz-Antrasit renk örnekleri LUMA 80 galerisinde yer alır."
+      },
+      {
+        "label": "Takım içeriği",
+        "value": "Alt dolap, aynalı üst dolap ve ölçüye uygun seçilen seramik lavabo"
+      },
+      {
+        "label": "Teklifte netleşenler",
+        "value": "Lavabo modeli, yüzey ve donanım. Batarya, sifon, nakliye ve montaj kapsamı"
+      }
+    ],
+    "imageUrl": "/uploads/levny-home-v1/luma-65.webp",
+    "galleryImages": [
+      "/uploads/levny-home-v1/luma-65-ust-olcu.webp"
+    ]
+  },
+  {
+    "sourceKey": "levny-home",
+    "sourceName": "Entaşburada Üretimi",
+    "externalId": "LH-LUMA-80-SET",
+    "sku": "LH-LUMA-80-SET",
+    "manufacturerCode": "LUMA 80",
+    "productName": "LUMA 80 cm Aynalı MDF Banyo Dolabı Takımı",
+    "brandName": "Levny Home",
+    "categoryPath": [
+      "Banyo & Vitrifiye",
+      "Banyo Mobilyaları"
+    ],
+    "categoryName": "Banyo Mobilyaları",
+    "unitType": "Takım",
+    "taxRate": "20",
+    "currency": "TRY",
+    "listPrice": "0",
+    "stockQuantity": 0,
+    "stockStatus": "out_of_stock",
+    "stockQuantityKnown": false,
+    "quoteOnly": true,
+    "priceVisibleToPublic": false,
+    "description": "Levny Home LUMA, 80 cm genişliğinde iki çekmeceli MDF alt dolabı, iki ayarlı raflı aynalı üst dolabı ve uyumlu seramik lavaboyu tek takımda sunar. Alt ve üst dolaptaki yivli dikey detay aynı eksende devam eder. Beyaz seçenekte kulplar bronz tonunda, Beyaz-Antrasit seçenekte yivli detaylar ve kulplar antrasittir. Lavabo modeli ve saha ölçüleri teklif aşamasında doğrulanır. Batarya, sifon, nakliye ve montaj kapsamı teklifte ayrıca belirtilir. Görseller katalog canlandırmasıdır. Görseldeki dekorlar takım kapsamı dışındadır.",
+    "technicalSpecs": [
+      {
+        "label": "Seri",
+        "value": "Levny Home LUMA"
+      },
+      {
+        "label": "Genişlik",
+        "value": "80 cm"
+      },
+      {
+        "label": "Alt dolap (G × Y × D)",
+        "value": "80 × 56 × 45 cm"
+      },
+      {
+        "label": "Aynalı üst dolap (G × Y × D)",
+        "value": "80 × 70 × 20,7 cm"
+      },
+      {
+        "label": "Üst kasa derinliği",
+        "value": "18 cm. Ayna dahil ve kulp hariç nominal derinlik 20,7 cm."
+      },
+      {
+        "label": "Malzeme",
+        "value": "18 mm neme dayanımlı MR MDF"
+      },
+      {
+        "label": "Alt dolap düzeni",
+        "value": "İki çekmece. Üst çekmece lavabo ve sifonla uyumlu olarak yapılandırılır"
+      },
+      {
+        "label": "Üst dolap düzeni",
+        "value": "İki açılır aynalı kapak ve iki yüksekliği ayarlanabilir raf"
+      },
+      {
+        "label": "Ayna",
+        "value": "4 mm"
+      },
+      {
+        "label": "Cephe detayı",
+        "value": "Alt ve üstte aynı eksende 7 cm yivli dikey bölüm"
+      },
+      {
+        "label": "Beyaz (B)",
+        "value": "Beyaz gövde ve yivli detaylar. Bronz tonlu kulplar"
+      },
+      {
+        "label": "Beyaz-Antrasit (BA)",
+        "value": "Beyaz gövde. Antrasit yivli detaylar ve antrasit kulplar"
+      },
+      {
+        "label": "LED aydınlatma",
+        "value": "Üstte tek kenar ve altta aydınlatma ayrı ayrı opsiyonel"
+      },
+      {
+        "label": "Görseldeki renk",
+        "value": "Kapak görseli Beyaz-Antrasit tasarım canlandırmasıdır. Gösterilen LED opsiyoneldir."
+      },
+      {
+        "label": "Takım içeriği",
+        "value": "Alt dolap, aynalı üst dolap ve ölçüye uygun seçilen seramik lavabo"
+      },
+      {
+        "label": "Teklifte netleşenler",
+        "value": "Lavabo modeli, yüzey ve donanım. Batarya, sifon, nakliye ve montaj kapsamı"
+      }
+    ],
+    "imageUrl": "/uploads/levny-home-v1/luma-80.webp",
+    "galleryImages": [
+      "/uploads/levny-home-v1/luma-80-beyaz.webp",
+      "/uploads/levny-home-v1/luma-80-beyaz-antrasit-acik.webp",
+      "/uploads/levny-home-v1/luma-80-beyaz-antrasit-detay.webp",
+      "/uploads/levny-home-v1/luma-80-olcu.webp"
+    ]
+  },
+  {
+    "sourceKey": "levny-home",
+    "sourceName": "Entaşburada Üretimi",
+    "externalId": "LH-LUMA-100-SET",
+    "sku": "LH-LUMA-100-SET",
+    "manufacturerCode": "LUMA 100",
+    "productName": "LUMA 100 cm Aynalı MDF Banyo Dolabı Takımı",
+    "brandName": "Levny Home",
+    "categoryPath": [
+      "Banyo & Vitrifiye",
+      "Banyo Mobilyaları"
+    ],
+    "categoryName": "Banyo Mobilyaları",
+    "unitType": "Takım",
+    "taxRate": "20",
+    "currency": "TRY",
+    "listPrice": "0",
+    "stockQuantity": 0,
+    "stockStatus": "out_of_stock",
+    "stockQuantityKnown": false,
+    "quoteOnly": true,
+    "priceVisibleToPublic": false,
+    "description": "Levny Home LUMA, 100 cm genişliğinde iki çekmeceli MDF alt dolabı, iki ayarlı raflı aynalı üst dolabı ve uyumlu seramik lavaboyu tek takımda sunar. Alt ve üst dolaptaki yivli dikey detay aynı eksende devam eder. Beyaz seçenekte kulplar bronz tonunda, Beyaz-Antrasit seçenekte yivli detaylar ve kulplar antrasittir. Lavabo modeli ve saha ölçüleri teklif aşamasında doğrulanır. Batarya, sifon, nakliye ve montaj kapsamı teklifte ayrıca belirtilir. Görseller katalog canlandırmasıdır. Görseldeki dekorlar takım kapsamı dışındadır.",
+    "technicalSpecs": [
+      {
+        "label": "Seri",
+        "value": "Levny Home LUMA"
+      },
+      {
+        "label": "Genişlik",
+        "value": "100 cm"
+      },
+      {
+        "label": "Alt dolap (G × Y × D)",
+        "value": "100 × 56 × 45 cm"
+      },
+      {
+        "label": "Aynalı üst dolap (G × Y × D)",
+        "value": "100 × 70 × 20,7 cm"
+      },
+      {
+        "label": "Üst kasa derinliği",
+        "value": "18 cm. Ayna dahil ve kulp hariç nominal derinlik 20,7 cm."
+      },
+      {
+        "label": "Malzeme",
+        "value": "18 mm neme dayanımlı MR MDF"
+      },
+      {
+        "label": "Alt dolap düzeni",
+        "value": "İki çekmece. Üst çekmece lavabo ve sifonla uyumlu olarak yapılandırılır"
+      },
+      {
+        "label": "Üst dolap düzeni",
+        "value": "İki açılır aynalı kapak ve iki yüksekliği ayarlanabilir raf"
+      },
+      {
+        "label": "Ayna",
+        "value": "4 mm"
+      },
+      {
+        "label": "Cephe detayı",
+        "value": "Alt ve üstte aynı eksende 7 cm yivli dikey bölüm"
+      },
+      {
+        "label": "Beyaz (B)",
+        "value": "Beyaz gövde ve yivli detaylar. Bronz tonlu kulplar"
+      },
+      {
+        "label": "Beyaz-Antrasit (BA)",
+        "value": "Beyaz gövde. Antrasit yivli detaylar ve antrasit kulplar"
+      },
+      {
+        "label": "LED aydınlatma",
+        "value": "Üstte tek kenar ve altta aydınlatma ayrı ayrı opsiyonel"
+      },
+      {
+        "label": "Görseldeki renk",
+        "value": "Kapak görseli antrasit tasarım canlandırmasıdır. Gösterilen LED opsiyoneldir. Beyaz ve Beyaz-Antrasit renk örnekleri LUMA 80 galerisinde yer alır."
+      },
+      {
+        "label": "Takım içeriği",
+        "value": "Alt dolap, aynalı üst dolap ve ölçüye uygun seçilen seramik lavabo"
+      },
+      {
+        "label": "Teklifte netleşenler",
+        "value": "Lavabo modeli, yüzey ve donanım. Batarya, sifon, nakliye ve montaj kapsamı"
+      }
+    ],
+    "imageUrl": "/uploads/levny-home-v1/luma-100.webp",
+    "galleryImages": [
+      "/uploads/levny-home-v1/luma-100-ust-olcu.webp"
+    ]
+  }
+]

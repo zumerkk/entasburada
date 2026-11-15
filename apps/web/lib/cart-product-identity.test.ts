@@ -21,6 +21,11 @@ const base: CatalogProductRecord = {
 const saw = { ...base, id: "saw", externalId: "saw", slug: "mrsmax-testere", name: "MRSMAX EKO SERİSİ BENZİNLİ ZİNCİRLİ TESTERESİ PR-GS5200A", listPrice: "2000.00" };
 const distributor = { ...base, id: "distributor", externalId: "distributor", sku: "5202", slug: "sayim-ikili-dagitici", name: "SAYIM 2’LI DAĞITICI", listPrice: "40.00" };
 const drill = { ...base, id: "drill", externalId: "drill", sku: "5202", slug: "elmas-matkap-ucu-7x100", name: "TRICRAFT Elmas Matkap Ucu 7x100", listPrice: "100.00" };
+const cabinet = {
+  ...base,
+  id: "luma", externalId: "luma", sku: "LEVNY-LUMA-80", slug: "levny-luma-80",
+  name: "Luma 80 cm Banyo Dolabı", quoteOnly: true
+};
 
 let dir: string;
 let customer: CustomerAccount;
@@ -34,7 +39,7 @@ beforeAll(async () => {
   await writeFile(path.join(dir, "pnpm-workspace.yaml"), "packages: []\n");
   const store = createEmptyCatalogStore(now);
   // The wrong product intentionally precedes the intended product, matching the reported failure.
-  store.products = [base, saw, distributor, drill];
+  store.products = [base, saw, distributor, drill, cabinet];
   await writeFile(path.join(dir, "data/catalog-store.json"), JSON.stringify(store));
   vi.stubEnv("AUTH_SECRET", "isolated-cart-identity-secret-2026");
   vi.stubEnv("ENTAS_CART_DATA_DIR", path.join(dir, "data"));
@@ -105,6 +110,14 @@ describe("persisted cart product identity through checkout", () => {
     expect(priced.items[0]).toMatchObject({ sku: "5202", productName: "5202", priceAvailable: false, unitNetPrice: "0.00" });
     expect(priced.items[0]?.catalogProductId).toBeUndefined();
     await expect(checkout.createOrderFromCustomerCart(customer)).rejects.toThrow("fiyat teyidi");
+  });
+
+  it("requires a quote-only product to use the quote workflow", async () => {
+    await expect(cart.addCartItems(customer, [identity(cabinet)], { catalogOnly: true })).rejects.toThrow("için teklif alın");
+    expect((await cart.loadCustomerCart(customer)).items).toHaveLength(0);
+
+    const quote = await commercial.createQuote(quoteInput([identity(cabinet)]));
+    expect(quote.items[0]).toMatchObject({ catalogProductId: cabinet.id, productSlug: cabinet.slug, productName: cabinet.name });
   });
 
   it("does not rebind a stale saved cart identity using its still-valid SKU or name", async () => {

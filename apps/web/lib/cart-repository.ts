@@ -100,6 +100,7 @@ export async function addCartItems(
       if (!sku && !productName && !hasStrongCatalogProductIdentity(input)) continue;
 
       const product = resolveCatalogProduct(productLookup, input).product;
+      if (product?.quoteOnly) throw new CartInputError(`${product.name} için teklif alın.`);
       if (!product && (options.catalogOnly || hasStrongCatalogProductIdentity(input))) {
         throw new CartInputError(`${sku || productName} aktif katalogda bulunamadı veya birden fazla ürünle eşleşti.`);
       }

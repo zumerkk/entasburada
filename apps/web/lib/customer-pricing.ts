@@ -20,7 +20,7 @@ export function usesSellerChannelPricing(customer: Pick<CustomerAccount, "seller
 }
 
 export function priceProductForCustomer(product: CatalogProductRecord, customer: CustomerAccount): CustomerPrice | null {
-  if (customer.status !== "approved") {
+  if (customer.status !== "approved" || product.quoteOnly) {
     return null;
   }
 
@@ -57,7 +57,8 @@ export function priceProductForCustomer(product: CatalogProductRecord, customer:
   };
 }
 
-export function priceUnavailableMessage(product: Pick<CatalogProductRecord, "brand" | "sourceKey">): string | undefined {
+export function priceUnavailableMessage(product: Pick<CatalogProductRecord, "brand" | "sourceKey" | "quoteOnly">): string | undefined {
+  if (product.quoteOnly) return "Bu ürün için teklif alın.";
   const policy = resolveProductPricePolicy(product.sourceKey, product.brand);
   return policy.action === "hidden" ? `${policy.canonicalBrand} ürünlerinde fiyat bilgisi verilmiyor.` : undefined;
 }

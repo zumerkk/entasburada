@@ -38,6 +38,10 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
     getPricedPublicProducts({ q, category, categoryGroup: group, view, brand, sourceKey, size, diameter, connection, material, usage, limit, offset }, customer)
   ]);
   const alternatives = products.items.length === 0 && q ? await getAlternativePricedProducts(q, customer, 8) : null;
+  const levnyBrand = facets.brands.find((item) => item === "Levny Home");
+  const levnyShowcase = Boolean(levnyBrand && brand.toLocaleLowerCase("tr-TR") === "levny home");
+  const brandOptions = facets.brands.slice(0, 80);
+  if (levnyBrand && !brandOptions.includes(levnyBrand)) brandOptions.push(levnyBrand);
   const safePage = Math.floor(products.offset / products.limit) + 1;
   const pageCount = Math.max(1, Math.ceil(products.total / products.limit));
   const visibleStart = products.total > 0 ? products.offset + 1 : 0;
@@ -48,20 +52,25 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
       <CatalogSearchTracker searchTerm={q} resultCount={products.total} category={category} group={group || products.appliedCategoryLabel} brand={brand} />
       <section className="shell pageIntro compact">
         <div>
-          <span className="eyebrow dark">Ürün kataloğu</span>
-          <h1>Tüm kategoriler ve teknik ürün listesi</h1>
-          <p>{products.total.toLocaleString("tr-TR")} ürün listeleniyor. {customer ? `${customer.companyName} hesabında herkes için geçerli ortak marka fiyatları gösteriliyor.` : "Fiyat, sepet ve ödeme aksiyonları yalnızca onaylı bayi hesaplarında açılır."}</p>
+          <span className="eyebrow dark">{levnyShowcase ? "Entaşburada üretimi" : "Ürün kataloğu"}</span>
+          <h1>{levnyShowcase ? "Levny Home Banyo Dolapları" : "Tüm kategoriler ve teknik ürün listesi"}</h1>
+          {levnyShowcase ? (
+            <p>Modelleri inceleyin, seçtiğiniz banyo dolabı için teklif alın.</p>
+          ) : (
+            <p>{products.total.toLocaleString("tr-TR")} ürün listeleniyor. {customer ? `${customer.companyName} hesabında herkes için geçerli ortak marka fiyatları gösteriliyor.` : "Fiyat, sepet ve ödeme aksiyonları yalnızca onaylı bayi hesaplarında açılır."}</p>
+          )}
         </div>
-        <a className="btn btnSecondary" href="/dealer-application">
-          Bayi Başvurusu
-        </a>
+        {!levnyShowcase ? <a className="btn btnSecondary" href="/dealer-application">Bayi Başvurusu</a> : null}
       </section>
 
-      <section className="shell catalogShippingSection">
-        <FreeShippingBanner variant="catalog" />
-      </section>
-
-      <BulkQuoteCampaign variant="catalog" />
+      {!levnyShowcase ? (
+        <>
+          <section className="shell catalogShippingSection">
+            <FreeShippingBanner variant="catalog" />
+          </section>
+          <BulkQuoteCampaign variant="catalog" />
+        </>
+      ) : null}
 
       <section className="shell catalogLayout catalogLayoutWide">
         <aside className="filterPanel" aria-label="Katalog filtreleri">
@@ -78,9 +87,9 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
             </label>
             <label>
               Marka
-              <select name="brand" defaultValue={brand}>
+              <select name="brand" defaultValue={levnyShowcase ? "Levny Home" : brand}>
                 <option value="">Tüm markalar</option>
-                {facets.brands.slice(0, 80).map((item) => (
+                {brandOptions.map((item) => (
                   <option value={item} key={item}>
                     {item}
                   </option>
@@ -163,8 +172,12 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
             </a>
           </div>
           <div className="activeFilters">
-            <StatusPill tone="success">Gerçek stok ve termin görünümü</StatusPill>
-            <StatusPill tone={customer ? "success" : "warning"}>{customer ? "Fiyat görünümü: ortak, KDV dahil" : "Fiyat görünümü: bayi girişi gerekli"}</StatusPill>
+            {!levnyShowcase ? (
+              <>
+                <StatusPill tone="success">Gerçek stok ve termin görünümü</StatusPill>
+                <StatusPill tone={customer ? "success" : "warning"}>{customer ? "Fiyat görünümü: ortak, KDV dahil" : "Fiyat görünümü: bayi girişi gerekli"}</StatusPill>
+              </>
+            ) : null}
             {q ? <StatusPill tone="neutral">Arama: {q}</StatusPill> : null}
             {products.searchMode === "fuzzy" ? <StatusPill tone="info">Yazım hatası düzeltilerek eşleştirildi</StatusPill> : null}
             {products.searchMode === "synonym" ? <StatusPill tone="info">Teknik eş anlamlılarla eşleştirildi</StatusPill> : null}
@@ -194,6 +207,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
                   discountRate={product.discountRate}
                   priceLabel={product.priceLabel}
                   priceUnavailableMessage={product.priceUnavailableMessage}
+                  quoteOnly={product.quoteOnly}
                   cartAction={
                     <AddToCartControl
                       slug={product.slug}
@@ -230,13 +244,14 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
                     image={product.image}
                     stockTone={product.stockTone}
                     stockLabel={product.stockLabel}
-                    badges={[...product.badges, product.deliveryEstimate]}
+                    badges={product.quoteOnly ? product.badges : [...product.badges, product.deliveryEstimate]}
                     isApprovedDealer={Boolean(customer)}
                     price={product.price}
                     listPrice={product.listPrice}
                     discountRate={product.discountRate}
                     priceLabel={product.priceLabel}
                     priceUnavailableMessage={product.priceUnavailableMessage}
+                    quoteOnly={product.quoteOnly}
                     cartAction={<AddToCartControl slug={product.slug} sku={product.sku} name={product.name} unit={product.unitType} minOrder={product.minOrder} isAuthenticated={Boolean(customer)} />}
                   />
                 ))}

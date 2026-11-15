@@ -70,7 +70,9 @@ export interface ImportedSupplierProduct {
   palletQuantity?: number;
   warrantyMonths?: number;
   imageUrl?: string;
+  galleryImages?: string[];
   sourceUrl?: string;
+  quoteOnly?: boolean;
   priceVisibleToPublic: false;
 }
 
@@ -105,7 +107,9 @@ export interface CatalogProductRecord {
   palletQuantity?: number;
   warrantyMonths?: number;
   imageUrl?: string;
+  galleryImages?: string[];
   sourceUrl?: string;
+  quoteOnly?: boolean;
   status: ProductStatus;
   isVisible: boolean;
   priceApprovalStatus: PriceApprovalStatus;
@@ -171,6 +175,7 @@ export interface PublicCatalogProduct {
   categorySlug: string;
   description?: string;
   image: string;
+  galleryImages?: string[];
   stockTone: StockStatus;
   stockLabel: string;
   stockQuantityKnown: boolean;
@@ -186,6 +191,7 @@ export interface PublicCatalogProduct {
   palletQuantity: number;
   warrantyMonths: number;
   taxRate: number;
+  quoteOnly?: boolean;
   priceDisplayMode: PriceDisplayMode;
   specs: Array<{ label: string; value: string }>;
 }
@@ -993,6 +999,9 @@ function boundedLevenshtein(left: string, right: string, maxDistance: number): n
 
 export function toPublicProduct(product: CatalogProductRecord): PublicCatalogProduct {
   const classification = classifyCatalogProduct(product);
+  const image = versionProductImageUrl(product.imageUrl ?? FALLBACK_IMAGE);
+  const galleryImages = [...new Set(product.galleryImages?.filter(Boolean).map(versionProductImageUrl))]
+    .filter((url) => url !== image);
   const publicCategoryPath = classification.categoryLabel === classification.groupLabel
     ? [classification.groupLabel]
     : [classification.groupLabel, classification.categoryLabel];
@@ -1017,7 +1026,8 @@ export function toPublicProduct(product: CatalogProductRecord): PublicCatalogPro
     categoryGroupSlug: classification.groupSlug,
     categorySlug: classification.categorySlug,
     description: product.description,
-    image: versionProductImageUrl(product.imageUrl ?? FALLBACK_IMAGE),
+    image,
+    galleryImages: galleryImages.length ? galleryImages : undefined,
     stockTone: product.stockStatus,
     stockLabel: stockLabel(product.stockStatus, product.stockQuantityKnown !== false),
     stockQuantityKnown: product.stockQuantityKnown !== false,
@@ -1025,7 +1035,7 @@ export function toPublicProduct(product: CatalogProductRecord): PublicCatalogPro
     deliveryEstimate: deliveryEstimate(product.stockStatus, product.stockQuantityKnown !== false, product.expectedStockAt),
     warehouseAvailability: warehouseAvailability(product),
     expectedStockAt: product.expectedStockAt,
-    badges: product.priceDisplayMode === "CONTACT_REP" ? [product.sourceName, "Temsilci fiyatı"] : [product.sourceName],
+    badges: product.quoteOnly ? [] : product.priceDisplayMode === "CONTACT_REP" ? [product.sourceName, "Temsilci fiyatı"] : [product.sourceName],
     unitType: product.unitType,
     minOrder: positiveInteger(product.minOrder, 1),
     packageQuantity: positiveInteger(product.packageQuantity, 1),
@@ -1033,7 +1043,8 @@ export function toPublicProduct(product: CatalogProductRecord): PublicCatalogPro
     palletQuantity: positiveInteger(product.palletQuantity, 1),
     warrantyMonths: nonNegativeInteger(product.warrantyMonths, 0),
     taxRate: toNumber(product.taxRate),
-    priceDisplayMode: product.priceDisplayMode,
+    quoteOnly: product.quoteOnly,
+    priceDisplayMode: product.quoteOnly ? "CONTACT_REP" : product.priceDisplayMode,
     specs
   }) as PublicCatalogProduct;
 }
@@ -1199,7 +1210,8 @@ export function slugify(value: string): string {
 }
 
 function toCatalogRecord(imported: ImportedSupplierProduct, now: string, slug: string, existing?: CatalogProductRecord): CatalogProductRecord {
-  const hasPrice = toNumber(imported.listPrice) > 0;
+  const quoteOnly = imported.quoteOnly ?? existing?.quoteOnly;
+  const hasPrice = !quoteOnly && toNumber(imported.listPrice) > 0;
   const category = imported.categoryName ?? imported.categoryPath.at(-1) ?? "Genel";
 
   const record = stripUndefined({
@@ -1232,7 +1244,9 @@ function toCatalogRecord(imported: ImportedSupplierProduct, now: string, slug: s
     palletQuantity: imported.palletQuantity,
     warrantyMonths: imported.warrantyMonths,
     imageUrl: imported.imageUrl,
+    galleryImages: imported.galleryImages ?? existing?.galleryImages,
     sourceUrl: imported.sourceUrl,
+    quoteOnly,
     status: isCatalogIndexRecord(imported) ? "PASSIVE" : existing?.status ?? "DRAFT",
     isVisible: isCatalogIndexRecord(imported) ? false : existing?.isVisible ?? false,
     priceApprovalStatus: hasPrice ? "APPROVED" : "NO_PRICE",

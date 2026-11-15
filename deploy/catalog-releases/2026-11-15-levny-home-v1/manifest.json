@@ -1,0 +1,20 @@
+{
+  "version": "2026-11-15-levny-home-v1",
+  "createdAt": "2026-11-15T18:03:54Z",
+  "sourceKey": "levny-home",
+  "brand": "Levny Home",
+  "sources": {
+    "LINE": "LEVNY LINE Ekonomik Dolap, Rev. 1.0",
+    "LUMA": "LEVNY LUMA MDF Koleksiyonu, Rev. 1.0",
+    "LUMA B ve BA": "LEVNY LUMA Beyaz-Antrasit, Rev. 1.2"
+  },
+  "productCount": 7,
+  "imageCount": 17,
+  "seriesCounts": {
+    "LINE": 3,
+    "LUMA": 4
+  },
+  "pricingPolicy": "Teklif Al",
+  "stockPolicy": "Stok adedi ve teslim süresi teklif aşamasında teyit edilir.",
+  "imagePolicy": "Katalog canlandırmaları ve nominal ölçü çizimleri"
+}

@@ -104,7 +104,17 @@ export interface ProductCardProps {
   discountRate?: string | undefined;
   priceLabel?: string | undefined;
   priceUnavailableMessage?: string | undefined;
+  quoteOnly?: boolean | undefined;
   cartAction?: ReactNode | undefined;
+}
+
+export function productQuoteHref(product: { productSlug: string; sku: string; name: string; unit: string }): string {
+  return `/quote?${new URLSearchParams({
+    productSlug: product.productSlug,
+    sku: product.sku,
+    name: product.name,
+    unit: product.unit
+  })}`;
 }
 
 export function ProductCard(props: ProductCardProps) {
@@ -131,31 +141,35 @@ export function ProductCard(props: ProductCardProps) {
           {props.name}
         </a>
         <div className="productCategory">{props.category}</div>
-        <StockBadge tone={props.stockTone} label={props.stockLabel} />
-        <PriceGate
-          isApprovedDealer={props.isApprovedDealer}
-          price={props.price}
-          listPrice={props.listPrice}
-          discountRate={props.discountRate}
-          priceLabel={props.priceLabel}
-          unavailableMessage={props.priceUnavailableMessage}
-          compact
-        />
-        <div className="productShippingPerk">
-          <Truck size={14} aria-hidden="true" />
-          <span><strong>10.000 TL</strong> ve üzeri kargo bizden</span>
-        </div>
+        {!props.quoteOnly ? (
+          <>
+            <StockBadge tone={props.stockTone} label={props.stockLabel} />
+            <PriceGate
+              isApprovedDealer={props.isApprovedDealer}
+              price={props.price}
+              listPrice={props.listPrice}
+              discountRate={props.discountRate}
+              priceLabel={props.priceLabel}
+              unavailableMessage={props.priceUnavailableMessage}
+              compact
+            />
+            <div className="productShippingPerk">
+              <Truck size={14} aria-hidden="true" />
+              <span><strong>10.000 TL</strong> ve üzeri kargo bizden</span>
+            </div>
+          </>
+        ) : null}
         <div className="productActions">
           <a className="productActionLink" href={props.href}>
             <Search size={17} aria-hidden="true" />
             İncele
           </a>
-          <a className="productActionLink" href={`/quote?productSlug=${encodeURIComponent(props.productSlug)}&sku=${encodeURIComponent(props.sku)}&name=${encodeURIComponent(props.name)}&unit=${encodeURIComponent(props.unit)}`}>
+          <a className={props.quoteOnly ? "productActionLink isQuoteAction" : "productActionLink"} href={productQuoteHref(props)}>
             <FileText size={17} aria-hidden="true" />
-            Teklif
+            {props.quoteOnly ? "Teklif Al" : "Teklif"}
           </a>
         </div>
-        {props.cartAction ? <div className="productCartAction">{props.cartAction}</div> : null}
+        {!props.quoteOnly && props.cartAction ? <div className="productCartAction">{props.cartAction}</div> : null}
       </div>
     </article>
   );
