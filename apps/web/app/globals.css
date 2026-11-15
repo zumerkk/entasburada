@@ -812,6 +812,18 @@ button {
   gap: 18px;
 }
 
+.catalogLayout.catalogLayoutWide.levnyCatalogLayout {
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: 18px;
+}
+
+.levnySeriesFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
 .productGrid.dense.catalogProductGrid {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 12px;

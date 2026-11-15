@@ -218,6 +218,7 @@ export interface AdminCatalogProduct extends PublicCatalogProduct {
 
 export interface CatalogSearchFilters {
   q?: string;
+  skuPrefix?: string;
   category?: string;
   categoryGroup?: string;
   view?: string;
@@ -758,6 +759,7 @@ export function searchCatalogRecords(store: CatalogStore, filters: CatalogSearch
   const requestedOffset = Math.max(0, filters.offset ?? 0);
   const limit = Math.min(Math.max(1, filters.limit ?? 24), 200);
   const term = normalizeSearch(filters.q ?? "");
+  const skuPrefix = filters.skuPrefix?.trim().toUpperCase();
   const category = normalizeSearch(filters.category ?? "");
   const categoryGroup = resolveCatalogGroup(filters.categoryGroup ?? filters.view ?? "");
   const brand = normalizeSearch(filters.brand ?? "");
@@ -788,6 +790,10 @@ export function searchCatalogRecords(store: CatalogStore, filters: CatalogSearch
     }
 
     if (brand && normalizeSearch(product.brand) !== brand) {
+      return false;
+    }
+
+    if (skuPrefix && !product.sku.toUpperCase().startsWith(skuPrefix)) {
       return false;
     }
 

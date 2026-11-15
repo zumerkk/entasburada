@@ -21,6 +21,9 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
   const view = getParam(params, "view");
   const brand = getParam(params, "brand");
   const sourceKey = getParam(params, "sourceKey");
+  const isLevnyBrand = brand.toLocaleLowerCase("tr-TR") === "levny home";
+  const series = q.toUpperCase();
+  const skuPrefix = isLevnyBrand && (series === "LINE" || series === "LUMA") ? `LH-${series}-` : undefined;
   const size = getParam(params, "size");
   const diameter = getParam(params, "diameter");
   const connection = getParam(params, "connection");
@@ -35,13 +38,14 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
     getCatalogFacets(true),
     getCatalogTechnicalFacets(true),
     getCatalogNavigation(),
-    getPricedPublicProducts({ q, category, categoryGroup: group, view, brand, sourceKey, size, diameter, connection, material, usage, limit, offset }, customer)
+    getPricedPublicProducts({ q: skuPrefix ? "" : q, ...(skuPrefix ? { skuPrefix } : {}), category, categoryGroup: group, view, brand, sourceKey, size, diameter, connection, material, usage, limit, offset }, customer)
   ]);
-  const alternatives = products.items.length === 0 && q ? await getAlternativePricedProducts(q, customer, 8) : null;
   const levnyBrand = facets.brands.find((item) => item === "Levny Home");
-  const levnyShowcase = Boolean(levnyBrand && brand.toLocaleLowerCase("tr-TR") === "levny home");
+  const levnyShowcase = Boolean(levnyBrand && isLevnyBrand);
+  const alternatives = !levnyShowcase && products.items.length === 0 && q ? await getAlternativePricedProducts(q, customer, 8) : null;
   const brandOptions = facets.brands.slice(0, 80);
   if (levnyBrand && !brandOptions.includes(levnyBrand)) brandOptions.push(levnyBrand);
+  const levnyCatalogUrl = `/catalog?brand=${encodeURIComponent("Levny Home")}`;
   const safePage = Math.floor(products.offset / products.limit) + 1;
   const pageCount = Math.max(1, Math.ceil(products.total / products.limit));
   const visibleStart = products.total > 0 ? products.offset + 1 : 0;
@@ -72,8 +76,8 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
         </>
       ) : null}
 
-      <section className="shell catalogLayout catalogLayoutWide">
-        <aside className="filterPanel" aria-label="Katalog filtreleri">
+      <section className={levnyShowcase ? "shell catalogLayout catalogLayoutWide levnyCatalogLayout" : "shell catalogLayout catalogLayoutWide"}>
+        {!levnyShowcase ? <aside className="filterPanel" aria-label="Katalog filtreleri">
           <div className="filterTitle">
             <Filter size={18} aria-hidden="true" />
             Filtreler
@@ -87,7 +91,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
             </label>
             <label>
               Marka
-              <select name="brand" defaultValue={levnyShowcase ? "Levny Home" : brand}>
+              <select name="brand" defaultValue={brand}>
                 <option value="">Tüm markalar</option>
                 {brandOptions.map((item) => (
                   <option value={item} key={item}>
@@ -156,10 +160,30 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
               </a>
             ))}
           </div>
-        </aside>
+        </aside> : null}
 
         <div className="catalogResults">
-          <div className="resultToolbar">
+          {levnyShowcase ? (
+            <nav className="levnySeriesFilters" aria-label="Levny Home serileri">
+              {[
+                { label: "Tüm Modeller", query: "" },
+                { label: "LINE", query: "LINE" },
+                { label: "LUMA", query: "LUMA" }
+              ].map(({ label, query }) => {
+                const isCurrent = series === query;
+                return (
+                  <a
+                    key={label}
+                    className={isCurrent ? "btn btnPrimary" : "btn btnSecondary"}
+                    href={query ? `${levnyCatalogUrl}&q=${query}` : levnyCatalogUrl}
+                    aria-current={isCurrent ? "page" : undefined}
+                  >
+                    {label}
+                  </a>
+                );
+              })}
+            </nav>
+          ) : <div className="resultToolbar">
             <div>
               <strong>{products.total.toLocaleString("tr-TR")} ürün listeleniyor</strong>
               <span>
@@ -170,7 +194,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
               <SlidersHorizontal size={17} aria-hidden="true" />
               Sıfırla
             </a>
-          </div>
+          </div>}
           <div className="activeFilters">
             {!levnyShowcase ? (
               <>
