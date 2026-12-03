@@ -3,7 +3,6 @@ import { ProductCard, TrustStrip } from "@entas/ui";
 import { AddToCartControl } from "../components/AddToCartControl";
 import { BulkQuoteCampaign } from "../components/BulkQuoteCampaign";
 import { HomeHeroSlider } from "../components/HomeHeroSlider";
-import { HomeAnnouncement } from "../components/CondolencePeriod";
 import { getCatalogNavigation, getCatalogOverview, getFeaturedPublicProducts, getPricedPublicProducts } from "../lib/catalog-repository";
 import { getCurrentCustomer } from "../lib/customer-auth";
 import { sectors } from "../data/catalog";
@@ -40,18 +39,16 @@ export default async function HomePage() {
 
   return (
     <main>
-      <HomeAnnouncement>
-        <HomeHeroSlider
-          metrics={{
-            activeProducts: formatCount(overview.store.importSummary.active),
-            pricedProducts: formatCount(overview.store.importSummary.priced),
-            stockedProducts: formatCount(overview.store.products.filter(
-              (product) => product.status === "ACTIVE" && ["in_stock", "low_stock"].includes(product.stockStatus)
-            ).length)
-          }}
-        />
-        <BulkQuoteCampaign variant="home" />
-      </HomeAnnouncement>
+      <HomeHeroSlider
+        metrics={{
+          activeProducts: formatCount(overview.store.importSummary.active),
+          pricedProducts: formatCount(overview.store.importSummary.priced),
+          stockedProducts: formatCount(overview.store.products.filter(
+            (product) => product.status === "ACTIVE" && ["in_stock", "low_stock"].includes(product.stockStatus)
+          ).length)
+        }}
+      />
+      <BulkQuoteCampaign variant="home" />
 
       <section className="shell quickCategories" aria-labelledby="quick-categories-title">
         <div className="sectionHeader">

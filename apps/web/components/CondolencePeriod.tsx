@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { ChevronDown, Ribbon, X } from "lucide-react";
 import { CONDOLENCE, isCondolenceActive } from "../lib/condolence";
 import styles from "./Condolence.module.css";
 
@@ -39,33 +40,49 @@ export function useCondolencePeriod() {
 export function CondolenceBand() {
   const active = useCondolencePeriod();
   const pathname = usePathname();
-  if (!active || pathname.startsWith("/admin")) return null;
+  const [dismissed, setDismissed] = useState(false);
+  if (!active || dismissed || pathname.startsWith("/admin")) return null;
 
   return (
-    <aside className={styles.band} aria-label="Başsağlığı duyurusu">
-      <a href="/#taziye"><span>Başımız sağ olsun.</span> Kamil UYAN’ı rahmetle anıyoruz.<span className={styles.bandLink}>Taziye mesajı →</span></a>
-    </aside>
-  );
-}
-
-export function HomeAnnouncement({ children }: { children: React.ReactNode }) {
-  const active = useCondolencePeriod();
-  if (!active) return children;
-
-  return (
-    <section id="taziye" className={styles.announcement} aria-labelledby="condolence-name">
-      <div className={styles.frame}>
-        <p className={styles.verse}>“Biz Allah’a aidiz ve şüphesiz O’na döneceğiz.” <span>(Bakara, 156)</span></p>
-        <p className={styles.eyebrow}>Vefat ve başsağlığı</p>
-        <p className={styles.introduction}>Kırıkkale Delice Belediye Başkanımız<br /><strong>Sayın Yılmaz UYAN’ın</strong> kıymetli babası</p>
-        <h1 id="condolence-name">Kamil UYAN</h1>
-        <span className={styles.rule} aria-hidden="true" />
-        <p className={styles.message}>bir süredir gördüğü tedavinin ardından<br className={styles.desktopBreak} /> Hakk’ın rahmetine kavuşmuştur.</p>
-        <p className={styles.message}>Merhuma Allah’tan rahmet; başta Sayın Başkanımız olmak üzere kederli ailesine, yakınlarına ve sevenlerine sabır ve başsağlığı dileriz.</p>
-        <p className={styles.prayer}>Mekânı cennet olsun.</p>
-        <div className={styles.signature}><strong>ENTAŞ</strong><span>Türkiye’nin yapı marketi</span></div>
-        <a className={styles.posterLink} href={CONDOLENCE.posterUrl} target="_blank" rel="noopener noreferrer">Taziye görselini görüntüle <span className="srOnly">(yeni sekmede açılır)</span><span aria-hidden="true">↗</span></a>
+    <aside id="taziye" className={styles.band} aria-label="Başsağlığı duyurusu">
+      <div className={styles.inner}>
+        <details className={styles.notice}>
+          <summary className={styles.summary}>
+            <Ribbon className={styles.ribbon} size={25} strokeWidth={1.5} aria-hidden="true" />
+            <span className={styles.summaryText}>
+              <strong>Başımız sağ olsun</strong>
+              <span>Kamil UYAN<span className={styles.remembrance}>’ı rahmetle anıyoruz.</span></span>
+            </span>
+            <span className={styles.readMore}><span>Mesajı oku</span><ChevronDown size={16} aria-hidden="true" /></span>
+          </summary>
+          <div className={styles.panel}>
+            <div className={styles.heading}>
+              <p className={styles.eyebrow}>Vefat ve başsağlığı</p>
+              <h2>Kamil UYAN</h2>
+              <p className={styles.verse}>“Biz Allah’a aidiz ve şüphesiz O’na döneceğiz.” <span>(Bakara, 156)</span></p>
+              <span className={styles.signature}>ENTAŞ ailesi</span>
+            </div>
+            <div className={styles.message}>
+              <p>Kırıkkale Delice Belediye Başkanımız <strong>Sayın Yılmaz UYAN’ın</strong> kıymetli babası <strong>Kamil UYAN</strong>, bir süredir gördüğü tedavinin ardından Hakk’ın rahmetine kavuşmuştur.</p>
+              <p>Merhuma Allah’tan rahmet; başta Sayın Başkanımız olmak üzere kederli ailesine, yakınlarına ve sevenlerine sabır ve başsağlığı dileriz. <span className={styles.prayer}>Mekânı cennet olsun.</span></p>
+              <a className={styles.posterLink} href={CONDOLENCE.posterUrl} target="_blank" rel="noopener noreferrer">Taziye görselini görüntüle <span className="srOnly">(yeni sekmede açılır)</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </details>
+        <button
+          className={styles.dismiss}
+          type="button"
+          aria-label="Başsağlığı duyurusunu gizle"
+          onClick={() => {
+            setDismissed(true);
+            const destination = Array.from(document.querySelectorAll<HTMLElement>("header a[href], main a[href], main button"))
+              .find((element) => element.getClientRects().length > 0);
+            destination?.focus({ preventScroll: true });
+          }}
+        >
+          <X size={16} aria-hidden="true" />
+        </button>
       </div>
-    </section>
+    </aside>
   );
 }
