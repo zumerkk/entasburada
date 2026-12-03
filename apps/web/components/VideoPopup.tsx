@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Volume2, VolumeX, X } from "lucide-react";
 import { shouldShowVideoPopup, type VideoPopupFrequency, type VideoPopupState } from "../lib/video-popup-policy";
+import { useCondolencePeriod } from "./CondolencePeriod";
 
 interface PublicVideoPopupResponse {
   enabled: boolean;
@@ -26,6 +27,7 @@ interface PublicVideoPopupResponse {
 const storageKey = "entasburada.videoPopup.v3";
 
 export function VideoPopup() {
+  const condolenceActive = useCondolencePeriod();
   const [settings, setSettings] = useState<PublicVideoPopupResponse | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [needsPlaybackStart, setNeedsPlaybackStart] = useState(false);
@@ -64,6 +66,11 @@ export function VideoPopup() {
   }, []);
 
   useEffect(() => {
+    if (condolenceActive) {
+      videoRef.current?.pause();
+      setIsOpen(false);
+      return;
+    }
     if (window.location.pathname.startsWith("/admin")) {
       return;
     }
@@ -99,7 +106,7 @@ export function VideoPopup() {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [condolenceActive]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -154,6 +161,7 @@ export function VideoPopup() {
     }
 
     const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const video = videoRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const frame = window.requestAnimationFrame(() => {
@@ -162,7 +170,7 @@ export function VideoPopup() {
 
     return () => {
       window.cancelAnimationFrame(frame);
-      videoRef.current?.pause();
+      video?.pause();
       document.body.style.overflow = previousOverflow;
       previouslyFocused?.focus();
     };
@@ -174,7 +182,7 @@ export function VideoPopup() {
     }
   }, [needsPlaybackStart]);
 
-  if (!settings || !isOpen || !videoSource) {
+  if (condolenceActive || !settings || !isOpen || !videoSource) {
     return null;
   }
 

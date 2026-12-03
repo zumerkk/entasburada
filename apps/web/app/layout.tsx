@@ -5,6 +5,8 @@ import { PresenceBeacon } from "../components/PresenceBeacon";
 import { QuoteBasketBar } from "../components/QuoteBasketBar";
 import { VideoPopup } from "../components/VideoPopup";
 import { EnexAssistant } from "../components/enexai/EnexAssistant";
+import { CondolenceBand, CondolencePeriod } from "../components/CondolencePeriod";
+import { isCondolenceActive } from "../lib/condolence";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -27,13 +29,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="tr">
       <body>
-        <Header />
-        {children}
-        <QuoteBasketBar />
-        <VideoPopup />
-        <PresenceBeacon />
-        <EnexAssistant />
-        <Footer />
+        <CondolencePeriod initialActive={isCondolenceActive()}>
+          <Header />
+          <CondolenceBand />
+          {children}
+          <QuoteBasketBar />
+          <VideoPopup />
+          <PresenceBeacon />
+          <EnexAssistant />
+          <Footer />
+        </CondolencePeriod>
       </body>
     </html>
   );
