@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { siteOrigin } from "../lib/site-origin";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://entasburada.com";
+export const dynamic = "force-dynamic";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -11,6 +12,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/account", "/cart", "/orders", "/quote", "/quick-order", "/login", "/api"]
       }
     ],
-    sitemap: `${siteUrl}/sitemap.xml`
+    sitemap: `${siteOrigin()}/sitemap.xml`
   };
 }
