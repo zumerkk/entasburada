@@ -9,6 +9,7 @@ services:
     autoDeployTrigger: commit
     domains:
       - entasburada.com
+      - entasburda.com
     disk:
       name: entas-data
       mountPath: /var/data
@@ -17,7 +18,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: NEXT_PUBLIC_SITE_URL
-        value: https://entasburada.com
+        value: https://entasburda.com
       - key: XML_IMPORT_ALLOWED_HOSTS
         value: bayi.euro-mix.com.tr
       - key: CATALOG_AI_PROVIDER
