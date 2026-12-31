@@ -75,7 +75,7 @@ export function AdminSellerAccountCreator() {
     if (!result?.email) return;
     const value = [
       "ENTAŞBURADA Yetkili Paneli",
-      "Giriş: https://entasburada.com/login",
+      `Giriş: ${window.location.origin}/login`,
       `Kullanıcı: ${result.email}`,
       result.temporaryPassword ? `Geçici şifre: ${result.temporaryPassword}` : "",
       result.apiKey ? `API anahtarı: ${result.apiKey}` : ""

@@ -63,7 +63,7 @@ export function DealerPasswordResetAction({ customerId, companyName, email }: De
   async function copyLoginDetails() {
     const details = [
       "ENTAŞBURADA bayi giriş bilgileri",
-      "Giriş: https://entasburada.com/login",
+      `Giriş: ${window.location.origin}/login`,
       `E-posta: ${email}`,
       `Geçici şifre: ${temporaryPassword}`,
       "İlk girişte yeni bir şifre belirlemeniz istenecektir."
