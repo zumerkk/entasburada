@@ -28,7 +28,7 @@ vi.mock("./customer-auth", () => ({
 vi.mock("./mailer", () => ({ sendMail: mocks.sendMail }));
 
 import type { DealerApplication } from "./dealer-application-repository";
-import { buildCredentialsWhatsappHref, provisionDealerAccount } from "./dealer-provisioning";
+import { buildCredentialsWhatsappHref, provisionDealerAccount, provisionDirectDealerAccount } from "./dealer-provisioning";
 
 const application: DealerApplication = {
   id: "dealer-test",
@@ -61,6 +61,7 @@ describe("dealer provisioning", () => {
     vi.stubEnv("DEALER_CREDENTIAL_SECRET", "test-credential-encryption-secret-2026");
     mocks.findCustomerByEmail.mockResolvedValue(null);
     mocks.createCustomerAccount.mockImplementation(async (account) => ({ ...account, password: "stored-hash" }));
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", undefined);
     mocks.sendMail.mockResolvedValue(true);
   });
 
@@ -96,6 +97,19 @@ describe("dealer provisioning", () => {
     const referral = { sellerId: "eren", sellerName: "Eren", code: "ENT-TEST", linkedAt: "2026-09-16", source: "seller" as const };
     await provisionDealerAccount({ ...application, referral });
     expect(mocks.createCustomerAccount).toHaveBeenCalledWith(expect.objectContaining({ referral }));
+  });
+
+  it.each(["entasburda.com", "entasburada.com"])("uses %s for both welcome emails and WhatsApp", async (host) => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", `https://${host}/`);
+    await provisionDealerAccount(application);
+    await provisionDirectDealerAccount({ ...application, companyName: application.companyTitle });
+    const link = `<a href="https://${host}/login">${host}/login</a>`;
+    expect(mocks.sendMail).toHaveBeenCalledTimes(2);
+    for (const [mail] of mocks.sendMail.mock.calls) {
+      expect(mail.html).toContain(link);
+    }
+    const url = new URL(buildCredentialsWhatsappHref(application, application.email, "test"));
+    expect(url.searchParams.get("text")).toContain(`Giriş: https://${host}/login`);
   });
 
   it("uses the registration phone when no separate WhatsApp number exists", () => {

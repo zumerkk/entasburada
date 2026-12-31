@@ -1,4 +1,5 @@
 import { approveOwnDealerAction } from "./actions";
+import { siteOrigin } from "../../lib/site-origin";
 import { buildCredentialsWhatsappHref } from "../../lib/dealer-provisioning";
 import { ownDealerCredentials } from "../../lib/seller-approval";
 import {
@@ -30,6 +31,7 @@ export default async function SellerDashboardPage({
   searchParams: Promise<Params>;
 }) {
   const seller = await requireReferralSeller();
+  const loginUrl = new URL("/login", siteOrigin());
   const data = await sellerDashboard(seller.id);
   const params = await searchParams;
   const q = String(params.q ?? "").slice(0, 120);
@@ -265,7 +267,7 @@ export default async function SellerDashboardPage({
                       <summary>Giriş bilgilerini göster</summary>
                       <p>E-posta: {credentials.get(c.id)!.email}</p>
                       <p>Geçici şifre: <code>{credentials.get(c.id)!.password}</code></p>
-                      <p>Giriş: <a href="/login">entasburada.com/login</a></p>
+                      <p>Giriş: <a href={loginUrl.href}>{loginUrl.host}/login</a></p>
                       <small>Müşteri ilk girişte şifresini değiştirir. Sonrasında şifresi burada gösterilmez.</small>
                     </details></> : c.status === "approved" ? <small>Hesap etkin. Geçici şifre artık gösterilemiyor.</small> : null}
                   </td>

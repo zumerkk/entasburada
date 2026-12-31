@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteOrigin } from "../lib/site-origin";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { PresenceBeacon } from "../components/PresenceBeacon";
@@ -9,10 +10,9 @@ import { CondolenceBand, CondolencePeriod } from "../components/CondolencePeriod
 import { isCondolenceActive } from "../lib/condolence";
 import "./globals.css";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "ENTAŞBURADA | Profesyonellerin Toptan Hırdavat Platformu",
   description: "Hırdavat, yapı market, endüstriyel ekipman ve teknik sarf ürünleri için B2B bayi ticaret platformu.",
-  metadataBase: new URL("https://entasburada.com"),
   openGraph: {
     title: "ENTAŞBURADA",
     description: "Bayi onaylı fiyatlandırma ve profesyonel ürün kataloğu.",
@@ -24,6 +24,10 @@ export const metadata: Metadata = {
     apple: "/brand/entas-logo.png"
   }
 };
+
+export function generateMetadata(): Metadata {
+  return { ...baseMetadata, metadataBase: new URL(siteOrigin()) };
+}
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { BarChart3, Boxes, Braces, Database, Download, KeyRound, PackageCheck, Search, ShieldCheck, ShoppingCart, Store, Truck } from "lucide-react";
 import { StatusPill } from "@entas/ui";
 import { AddToCartControl } from "../../../components/AddToCartControl";
+import { siteOrigin } from "../../../lib/site-origin";
 import { requireCustomer } from "../../../lib/customer-auth";
 import { getSellerCatalog, type SellerStockFilter } from "../../../lib/reseller-catalog";
 import { searchAdminOrders } from "../../../lib/commercial-repository";
@@ -135,7 +136,7 @@ export default async function SellerDashboardPage({ searchParams }: { searchPara
         {access.apiEnabled ? (
           <div className="sellerApiCard">
             <div><KeyRound size={20} /><span><strong>Bearer API erişimi</strong><small>{access.apiKeyPrefix ? `Anahtar kimliği: ${access.apiKeyPrefix}…` : "Admin henüz API anahtarı üretmedi."}</small></span></div>
-            <pre><code>{`curl -H "Authorization: Bearer $ENTAS_API_KEY" \\\n  "https://entasburada.com/api/reseller/v1/products?stock=available&limit=100"`}</code></pre>
+            <pre><code>{`curl -H "Authorization: Bearer $ENTAS_API_KEY" \\\n  "${siteOrigin()}/api/reseller/v1/products?stock=available&limit=100"`}</code></pre>
             <p>Güvenlik için API anahtarının tamamı panelde gösterilmez. Anahtarı sunucu ortam değişkeninde saklayın; tarayıcı koduna koymayın.</p>
           </div>
         ) : null}
