@@ -4,6 +4,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { createCustomerAccount, findCustomerByEmail, normalizeSellerAccess, updateCustomerAccount, type CustomerAccount, type SellerAccess } from "./customer-auth";
 import type { DealerApplication } from "./dealer-application-repository";
 import { sendMail } from "./mailer";
+import { siteOrigin } from "./site-origin";
 import { COMPANY_CONTACT } from "./company-contact";
 
 export interface ProvisionResult {
@@ -146,7 +147,7 @@ export function buildCredentialsWhatsappHref(application: DealerApplication, ema
     `${application.authorizedPerson} merhaba,`,
     "ENTAŞBURADA bayi hesabınız açıldı.",
     "",
-    "Giriş: https://entasburada.com/login",
+    `Giriş: ${siteOrigin()}/login`,
     `Kullanıcı: ${email}`,
     `Geçici şifre: ${temporaryPassword}`,
     "",
@@ -156,6 +157,11 @@ export function buildCredentialsWhatsappHref(application: DealerApplication, ema
   return international.length >= 12 ? `https://wa.me/${international}${text}` : `https://wa.me/${text}`;
 }
 
+function loginLink(): string {
+  const url = new URL("/login", siteOrigin());
+  return `<a href="${escapeHtml(url.href)}">${escapeHtml(url.host)}/login</a>`;
+}
+
 function buildWelcomeEmail(application: DealerApplication, tempPassword: string): string {
   return `
   <div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;color:#14342b">
@@ -163,7 +169,7 @@ function buildWelcomeEmail(application: DealerApplication, tempPassword: string)
     <p>Sayın ${escapeHtml(application.authorizedPerson)},</p>
     <p><strong>${escapeHtml(application.companyTitle)}</strong> adına yaptığınız bayi başvurusu onaylandı. Giriş bilgileriniz:</p>
     <table style="border-collapse:collapse;margin:16px 0">
-      <tr><td style="padding:6px 12px;background:#f3f7f5">Adres</td><td style="padding:6px 12px"><a href="https://entasburada.com/login">entasburada.com/login</a></td></tr>
+      <tr><td style="padding:6px 12px;background:#f3f7f5">Adres</td><td style="padding:6px 12px">${loginLink()}</td></tr>
       <tr><td style="padding:6px 12px;background:#f3f7f5">Kullanıcı</td><td style="padding:6px 12px">${escapeHtml(application.email)}</td></tr>
       <tr><td style="padding:6px 12px;background:#f3f7f5">Geçici şifre</td><td style="padding:6px 12px"><code>${escapeHtml(tempPassword)}</code></td></tr>
     </table>
@@ -180,7 +186,7 @@ function buildDirectWelcomeEmail(account: CustomerAccount, tempPassword: string)
     <p>Sayın ${escapeHtml(account.authorizedPerson)},</p>
     <p><strong>${escapeHtml(account.companyName)}</strong> bayi hesabınız kullanıma hazırdır.</p>
     <table style="border-collapse:collapse;margin:16px 0">
-      <tr><td style="padding:6px 12px;background:#f3f7f5">Adres</td><td style="padding:6px 12px"><a href="https://entasburada.com/login">entasburada.com/login</a></td></tr>
+      <tr><td style="padding:6px 12px;background:#f3f7f5">Adres</td><td style="padding:6px 12px">${loginLink()}</td></tr>
       <tr><td style="padding:6px 12px;background:#f3f7f5">Kullanıcı</td><td style="padding:6px 12px">${escapeHtml(account.email)}</td></tr>
       <tr><td style="padding:6px 12px;background:#f3f7f5">Geçici şifre</td><td style="padding:6px 12px"><code>${escapeHtml(tempPassword)}</code></td></tr>
     </table>
